@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevTube – Clone do YouTube com Flexbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ícones reutilizáveis (SVG sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-7h6v7h6V10z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-subs" viewBox="0 0 24 24"><path d="M4 4h16v2H4zm2 3h12v2H6zM4 10h16v10H4z"/></symbol>
+    <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM6 4h12v2H6z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11H7v-2h4V6h2z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M15 8v8H5V8h10m1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1z"/></symbol>
+  </svg>
+
+  <!-- ============ CABEÇALHO (flex: 3 blocos) ============ -->
+  <header class="topbar">
+    <div class="topbar__start">
+      <button class="icon-btn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+      <a href="#" class="logo" aria-label="DevTube">
+        <span class="logo__mark"><svg><use href="#i-play"/></svg></span>
+        <span class="logo__text">DevTube</span>
+      </a>
+    </div>
+
+    <form class="search" role="search" onsubmit="return false">
+      <input type="search" placeholder="Pesquisar" aria-label="Pesquisar">
+      <button type="submit" aria-label="Buscar"><svg><use href="#i-search"/></svg></button>
+    </form>
+
+    <div class="topbar__end">
+      <button class="icon-btn" aria-label="Criar"><svg><use href="#i-video"/></svg></button>
+      <button class="icon-btn" aria-label="Notificações"><svg><use href="#i-bell"/></svg></button>
+      <span class="avatar" aria-label="Perfil">AK</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ============ MENU LATERAL (flex: coluna) ============ -->
+    <aside class="sidebar">
+      <nav class="sidebar__group">
+        <a href="#" class="nav-item is-active"><svg><use href="#i-home"/></svg><span>Início</span></a>
+        <a href="#" class="nav-item"><svg><use href="#i-play"/></svg><span>Shorts</span></a>
+        <a href="#" class="nav-item"><svg><use href="#i-subs"/></svg><span>Inscrições</span></a>
+      </nav>
+      <nav class="sidebar__group">
+        <a href="#" class="nav-item"><svg><use href="#i-lib"/></svg><span>Biblioteca</span></a>
+        <a href="#" class="nav-item"><svg><use href="#i-clock"/></svg><span>Histórico</span></a>
+      </nav>
+      <div class="sidebar__group sidebar__channels">
+        <h2>Inscrições</h2>
+        <a href="#" class="nav-item"><span class="dot" style="--c:#5b3df5"></span><span>Código Limpo</span></a>
+        <a href="#" class="nav-item"><span class="dot" style="--c:#12a594"></span><span>CSS na Prática</span></a>
+        <a href="#" class="nav-item"><span class="dot" style="--c:#e5484d"></span><span>Git sem Medo</span></a>
+      </div>
+    </aside>
+
+    <!-- ============ CONTEÚDO PRINCIPAL ============ -->
+    <main class="content">
+
+      <!-- Filtros (flex em linha com rolagem) -->
+      <div class="chips">
+        <button class="chip is-active">Tudo</button>
+        <button class="chip">Flexbox</button>
+        <button class="chip">HTML</button>
+        <button class="chip">CSS</button>
+        <button class="chip">JavaScript</button>
+        <button class="chip">Git e GitHub</button>
+        <button class="chip">Carreira</button>
+        <button class="chip">Design</button>
+        <button class="chip">Ao vivo</button>
+      </div>
+
+      <!-- Grade de vídeos (flex-wrap) -->
+      <section class="grid">
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#5b3df5;--b:#2b1a8f"><span class="thumb__label">justify-content</span><time>12:48</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#5b3df5">CL</span>
+            <div class="card__text">
+              <h3>Flexbox do zero: eixo principal e eixo cruzado</h3>
+              <p>Código Limpo</p>
+              <p>128 mil views • há 2 semanas</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#12a594;--b:#0b5d52"><span class="thumb__label">flex-wrap</span><time>9:15</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#12a594">CP</span>
+            <div class="card__text">
+              <h3>Grid de cards responsivo só com flex-wrap</h3>
+              <p>CSS na Prática</p>
+              <p>54 mil views • há 5 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#e5484d;--b:#8e1c2b"><span class="thumb__label">git rebase</span><time>21:03</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#e5484d">GM</span>
+            <div class="card__text">
+              <h3>Rebase ou merge? Quando usar cada um</h3>
+              <p>Git sem Medo</p>
+              <p>212 mil views • há 1 mês</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#f5a524;--b:#a35f00"><span class="thumb__label">portfólio</span><time>15:30</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#f5a524">CL</span>
+            <div class="card__text">
+              <h3>Monte um portfólio que chama atenção de recrutadores</h3>
+              <p>Código Limpo</p>
+              <p>87 mil views • há 3 semanas</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#3e63dd;--b:#1c2d78"><span class="thumb__label">align-items</span><time>7:42</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#3e63dd">CP</span>
+            <div class="card__text">
+              <h3>Centralizar tudo: align-items e justify-content</h3>
+              <p>CSS na Prática</p>
+              <p>301 mil views • há 2 meses</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#8e4ec6;--b:#4a2275"><span class="thumb__label">Figma → CSS</span><time>18:20</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#8e4ec6">DS</span>
+            <div class="card__text">
+              <h3>Do Figma ao código: como ler um layout</h3>
+              <p>Design e Código</p>
+              <p>46 mil views • há 6 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#30a46c;--b:#14573a"><span class="thumb__label">ao vivo</span><time class="live">AO VIVO</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#30a46c">CL</span>
+            <div class="card__text">
+              <h3>Live: clonando o YouTube com HTML e CSS</h3>
+              <p>Código Limpo</p>
+              <p>1,2 mil assistindo</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="#" class="thumb" style="--a:#d6409f;--b:#7c1f5c"><span class="thumb__label">media queries</span><time>11:05</time></a>
+          <div class="card__info">
+            <span class="avatar avatar--sm" style="--c:#d6409f">CP</span>
+            <div class="card__text">
+              <h3>Responsivo de verdade: media queries sem mistério</h3>
+              <p>CSS na Prática</p>
+              <p>93 mil views • há 4 semanas</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
